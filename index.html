@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中1数学：いろいろな立体</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #333; text-align: center; }
+        .intro { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .geogebra-container { text-align: center; margin-bottom: 20px; }
+        .form-section { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #444; }
+        textarea { width: 100%; height: 100px; margin-top: 5px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical; }
+        .hint { font-size: 0.85em; color: #666; margin-top: 2px; }
+        button { display: block; width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>いろいろな立体の観察と分類</h1>
+    
+    <div class="intro">
+        <p><strong>【めあて】</strong>立体の形に注目して、特徴ごとに仲間分け（分類）をしてみよう！</p>
+        <p><strong>操作方法：</strong>下の画面を指やマウスでドラッグすると、立体をぐるぐる回して色々な角度から見ることができます。底面（下の面）や側面の形、いくつ面があるかによく注目してね。</p>
+    </div>
+
+    <!-- ★ここにGeoGebraのコードを入れます★ -->
+    <div class="geogebra-container">
+        <!-- ↓さっきGeoGebraでコピーした<iframe>コードを、この下の行に丸ごと上書き貼り付けしてください↓ -->
+        <iframe src="https://www.geogebra.org/material/iframe/id/axdfv7sz/width/800/height/450/ai/false/sc/false/sbm/false/sbc/false/hd/false/azr/false" width="100%" height="450px" style="border:0px;"></iframe>
+    </div>
+
+    <div class="form-section">
+        <h2>本時の振り返り（レビューシート）</h2>
+        
+        <label for="q1">1. 立体をどのように仲間分け（分類）しましたか？その理由も教えてください。</label>
+        <p class="hint">※講義資料の工夫：書く分量に迷わないようヒントを添えています。（例：底面の形が〇〇な仲間と、てっぺんがトガっている仲間、など）</p>
+        <textarea id="q1" placeholder="例：底面が2つあって上が平らな仲間と、底面が1つでてっぺんがトガっている仲間に分けました。"></textarea>
+
+        <label for="q2">2. 今日の発見（初めてわかったこと、気づいたこと）や感想を自由に書いてください。</label>
+        <textarea id="q2" placeholder="例：箱をひっくり返して見たら、底面がいつも下にあるとは限らないことに気づきました。"></textarea>
+
+        <button onclick="copyAnswers()">振り返り内容をコピーして先生に提出する</button>
+    </div>
+
+    <script>
+        function copyAnswers() {
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+            if(!q1 || !q2) {
+                alert('感想欄が空欄だよ！何か書いてから提出してね。');
+                return;
+            }
+            const text = `【いろいろな立体 振り返り】\n1. 分類の理由:\n${q1}\n\n2. 発見・感想:\n${q2}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('内容がクリップボードにコピーされました！\n学校のGoogleフォームやLMS（ロイロノート等）にそのまま貼り付けて（ペーストして）提出してください。');
+            }).catch(err => {
+                alert('コピーに失敗しました。手動で選択してコピーしてください。');
+            });
+        }
+    </script>
+
+</body>
+</html>
